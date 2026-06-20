@@ -1,0 +1,1075 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Department of Public Infrastructure & Development</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@400;600;700&family=Inter:wght@300;400;500;600;700&family=Roboto+Mono:wght@400;500&display=swap');
+
+  :root {
+    --navy: #0A2342;
+    --royal: #1B4F8A;
+    --blue: #2471B5;
+    --sky: #4A9FD4;
+    --ice: #D6EAF8;
+    --forest: #0D5C3A;
+    --green: #1A8A54;
+    --mint: #27AE60;
+    --sage: #A8D5B5;
+    --pale: #E8F5EE;
+    --gold: #C9A227;
+    --white: #FFFFFF;
+    --offwhite: #F4F6F9;
+    --slate: #6B7C93;
+    --charcoal: #2C3E50;
+    --border: #DDE4EE;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'Inter', sans-serif; color: var(--charcoal); background: var(--white); overflow-x: hidden; }
+
+  /* ── GOV BANNER ── */
+  .gov-banner { background: var(--navy); color: #fff; font-size: 11px; padding: 5px 0; letter-spacing: .4px; }
+  .gov-banner .inner { max-width: 1280px; margin: 0 auto; padding: 0 16px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 4px; }
+  .gov-banner a { color: var(--sky); text-decoration: none; }
+  .gov-banner a:hover { text-decoration: underline; }
+  .flag-icon { display: inline-block; width: 18px; height: 12px; background: linear-gradient(180deg,#B22234 33%,#fff 33%,#fff 66%,#3C3B6E 66%); margin-right: 6px; border-radius: 2px; vertical-align: middle; }
+
+  /* ── HEADER ── */
+  header { background: linear-gradient(135deg, var(--navy) 0%, var(--royal) 60%, var(--forest) 100%); color: #fff; position: sticky; top: 0; z-index: 200; box-shadow: 0 2px 12px rgba(0,0,0,.35); }
+  .header-inner { max-width: 1280px; margin: 0 auto; padding: 0 16px; display: flex; align-items: center; justify-content: space-between; height: 68px; gap: 12px; }
+  .logo-block { display: flex; align-items: center; gap: 10px; text-decoration: none; color: #fff; flex-shrink: 0; min-width: 0; }
+  .logo-seal { width: 46px; height: 46px; border: 2px solid var(--gold); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 20px; background: radial-gradient(circle, rgba(201,162,39,.15), transparent); flex-shrink: 0; }
+  .logo-text { line-height: 1.2; min-width: 0; }
+  .logo-text .dept { font-family: 'Source Serif 4', serif; font-size: 13px; font-weight: 700; letter-spacing: .3px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .logo-text .sub { font-size: 10px; opacity: .7; letter-spacing: 1px; text-transform: uppercase; }
+
+  nav { display: flex; align-items: center; gap: 2px; flex-shrink: 0; }
+  nav a { color: rgba(255,255,255,.88); text-decoration: none; font-size: 13px; font-weight: 500; padding: 6px 11px; border-radius: 4px; transition: background .2s, color .2s; white-space: nowrap; }
+  nav a:hover, nav a.active { background: rgba(255,255,255,.15); color: #fff; }
+  .cta-btn { background: linear-gradient(135deg, var(--gold), #E8B330) !important; color: var(--navy) !important; font-weight: 700 !important; padding: 8px 14px !important; border-radius: 4px !important; border: none; cursor: pointer; font-size: 13px !important; letter-spacing: .2px; transition: transform .15s, box-shadow .15s !important; display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; }
+  .cta-btn:hover { transform: translateY(-1px); box-shadow: 0 4px 16px rgba(201,162,39,.5) !important; }
+  .burger { display: none; background: none; border: 2px solid rgba(255,255,255,.5); color: #fff; padding: 6px 10px; border-radius: 4px; cursor: pointer; font-size: 18px; flex-shrink: 0; }
+
+  /* ── MOBILE NAV ── */
+  .mobile-nav { display: none; background: var(--navy); border-top: 1px solid rgba(255,255,255,.12); padding: 12px 16px 16px; flex-direction: column; gap: 4px; }
+  .mobile-nav.open { display: flex; }
+  .mobile-nav a { color: rgba(255,255,255,.9); text-decoration: none; font-size: 15px; font-weight: 500; padding: 10px 12px; border-radius: 6px; transition: background .2s; display: block; }
+  .mobile-nav a:hover { background: rgba(255,255,255,.1); }
+  .mobile-nav .cta-btn { margin-top: 8px; justify-content: center; padding: 11px 14px !important; font-size: 15px !important; border-radius: 6px !important; }
+
+  /* ── PAGES ── */
+  .page { display: none; }
+  .page.active { display: block; }
+
+  /* ── HERO ── */
+  .hero { background: linear-gradient(160deg, var(--navy) 0%, var(--royal) 45%, var(--forest) 100%); color: #fff; padding: 80px 16px 64px; position: relative; overflow: hidden; }
+  .hero::before { content: ''; position: absolute; inset: 0; background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E"); }
+  .hero-inner { max-width: 1280px; margin: 0 auto; position: relative; }
+  .hero-grid { display: grid; grid-template-columns: 1fr 400px; gap: 56px; align-items: center; }
+  .hero-eyebrow { font-size: 11px; letter-spacing: 2.5px; text-transform: uppercase; color: var(--gold); font-weight: 600; margin-bottom: 14px; }
+  .hero h1 { font-family: 'Source Serif 4', serif; font-size: clamp(28px, 4vw, 52px); font-weight: 700; line-height: 1.12; margin-bottom: 18px; }
+  .hero h1 span { color: var(--mint); }
+  .hero p { font-size: 15px; line-height: 1.75; color: rgba(255,255,255,.82); margin-bottom: 28px; max-width: 540px; }
+  .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; }
+  .btn-primary { background: linear-gradient(135deg, var(--gold), #E8B330); color: var(--navy); font-weight: 700; padding: 13px 24px; border-radius: 4px; text-decoration: none; font-size: 14px; letter-spacing: .3px; transition: transform .15s, box-shadow .15s; border: none; cursor: pointer; display: inline-flex; align-items: center; gap: 7px; }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(201,162,39,.45); }
+  .btn-outline { border: 2px solid rgba(255,255,255,.5); color: #fff; padding: 12px 24px; border-radius: 4px; text-decoration: none; font-size: 14px; font-weight: 600; letter-spacing: .3px; transition: background .2s, border-color .2s; display: inline-flex; align-items: center; gap: 7px; }
+  .btn-outline:hover { background: rgba(255,255,255,.1); border-color: rgba(255,255,255,.8); }
+
+  .hero-card { background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.15); border-radius: 12px; padding: 26px; backdrop-filter: blur(10px); }
+  .hero-card h3 { font-size: 12px; letter-spacing: 1px; text-transform: uppercase; color: var(--gold); margin-bottom: 18px; font-weight: 600; }
+  .stat-row { display: flex; flex-direction: column; gap: 14px; }
+  .stat-item { display: flex; align-items: center; gap: 12px; }
+  .stat-icon { width: 40px; height: 40px; border-radius: 8px; background: rgba(255,255,255,.1); display: flex; align-items: center; justify-content: center; font-size: 17px; flex-shrink: 0; }
+  .stat-info .num { font-family: 'Roboto Mono', monospace; font-size: 20px; font-weight: 700; color: var(--mint); }
+  .stat-info .lbl { font-size: 11px; color: rgba(255,255,255,.6); letter-spacing: .4px; }
+
+  /* ── STATS STRIP ── */
+  .stats-strip { background: var(--offwhite); border-top: 4px solid var(--gold); border-bottom: 1px solid var(--border); padding: 36px 16px; }
+  .stats-grid { max-width: 1280px; margin: 0 auto; display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+  .stat-card { text-align: center; padding: 22px 16px; background: var(--white); border-radius: 8px; border: 1px solid var(--border); border-top: 3px solid var(--blue); transition: transform .2s, box-shadow .2s; }
+  .stat-card:hover { transform: translateY(-3px); box-shadow: 0 8px 24px rgba(0,0,0,.1); }
+  .stat-card .big-num { font-family: 'Roboto Mono', monospace; font-size: clamp(28px,3.5vw,42px); font-weight: 700; color: var(--royal); line-height: 1; margin-bottom: 8px; }
+  .stat-card .big-label { font-size: 12px; color: var(--slate); font-weight: 500; }
+  .stat-card .big-sub { font-size: 10px; color: var(--mint); font-weight: 600; letter-spacing: .5px; text-transform: uppercase; margin-top: 4px; }
+
+  /* ── SECTIONS ── */
+  section { padding: 72px 16px; }
+  .section-inner { max-width: 1280px; margin: 0 auto; }
+  .section-header { margin-bottom: 44px; }
+  .eyebrow { font-size: 10px; letter-spacing: 2.5px; text-transform: uppercase; color: var(--green); font-weight: 700; margin-bottom: 8px; display: block; }
+  .section-header h2 { font-family: 'Source Serif 4', serif; font-size: clamp(24px, 3vw, 36px); font-weight: 700; color: var(--navy); line-height: 1.2; }
+  .section-header p { color: var(--slate); font-size: 15px; line-height: 1.7; margin-top: 10px; max-width: 600px; }
+  .divider { width: 44px; height: 4px; background: linear-gradient(90deg, var(--blue), var(--green)); border-radius: 2px; margin-top: 12px; }
+
+  /* ── PROJECT CARDS ── */
+  .projects-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+  .project-card { border: 1px solid var(--border); border-radius: 10px; overflow: hidden; transition: transform .2s, box-shadow .2s; display: flex; flex-direction: column; }
+  .project-card:hover { transform: translateY(-4px); box-shadow: 0 12px 32px rgba(0,0,0,.12); }
+  .project-img { height: 160px; display: flex; align-items: center; justify-content: center; font-size: 48px; position: relative; }
+  .project-body { padding: 20px; flex: 1; display: flex; flex-direction: column; }
+  .project-tag { font-size: 10px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; padding: 3px 9px; border-radius: 3px; margin-bottom: 9px; display: inline-block; }
+  .tag-infra { background: var(--ice); color: var(--royal); }
+  .tag-env { background: var(--pale); color: var(--forest); }
+  .tag-social { background: #FEF3E2; color: #8B5E00; }
+  .project-body h3 { font-family: 'Source Serif 4', serif; font-size: 16px; font-weight: 700; color: var(--navy); margin-bottom: 8px; line-height: 1.35; }
+  .project-body p { font-size: 13px; color: var(--slate); line-height: 1.6; margin-bottom: 12px; flex: 1; }
+  .project-meta { display: flex; gap: 14px; font-size: 11px; color: var(--slate); flex-wrap: wrap; }
+  .progress-bar { height: 4px; background: var(--border); border-radius: 2px; margin-top: 12px; overflow: hidden; }
+  .progress-fill { height: 100%; border-radius: 2px; background: linear-gradient(90deg, var(--blue), var(--mint)); }
+  .progress-label { font-size: 11px; color: var(--slate); margin-top: 5px; }
+  .project-order-btn { margin-top: 14px; width: 100%; background: linear-gradient(135deg, var(--royal), var(--forest)); color: #fff; border: none; padding: 10px 14px; border-radius: 6px; font-size: 13px; font-weight: 700; cursor: pointer; transition: opacity .2s, transform .15s; display: flex; align-items: center; justify-content: center; gap: 6px; }
+  .project-order-btn:hover { opacity: .9; transform: translateY(-1px); }
+
+  /* ── GALLERY ── */
+  .gallery-section { background: var(--offwhite); }
+  .gallery-grid { display: grid; grid-template-columns: repeat(4, 1fr); grid-auto-rows: 160px; gap: 14px; }
+  .gallery-item { border-radius: 8px; overflow: hidden; position: relative; cursor: pointer; }
+  .gallery-item:first-child { grid-column: span 2; grid-row: span 2; }
+  .gallery-tile { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; font-size: 36px; transition: transform .3s; }
+  .gallery-item:first-child .gallery-tile { font-size: 64px; }
+  .gallery-item:hover .gallery-tile { transform: scale(1.06); }
+  .gallery-item .overlay { position: absolute; inset: 0; background: linear-gradient(to top, rgba(10,35,66,.85), transparent); opacity: 0; transition: opacity .3s; display: flex; align-items: flex-end; padding: 14px; color: #fff; font-size: 12px; font-weight: 600; }
+  .gallery-item:hover .overlay { opacity: 1; }
+
+  /* ── DOWNLOADS ── */
+  .downloads-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  .doc-card { border: 1px solid var(--border); border-radius: 8px; padding: 20px; display: flex; gap: 14px; align-items: flex-start; transition: background .2s, border-color .2s; text-decoration: none; color: inherit; }
+  .doc-card:hover { background: var(--offwhite); border-color: var(--blue); }
+  .doc-icon { width: 46px; height: 52px; border-radius: 6px; display: flex; align-items: center; justify-content: center; font-size: 20px; flex-shrink: 0; }
+  .doc-pdf { background: #FDECEA; }
+  .doc-xls { background: #E8F5E9; }
+  .doc-doc { background: #E3F2FD; }
+  .doc-info h4 { font-size: 13px; font-weight: 600; color: var(--navy); margin-bottom: 5px; line-height: 1.35; }
+  .doc-info p { font-size: 12px; color: var(--slate); line-height: 1.5; margin-bottom: 8px; }
+  .doc-meta { display: flex; gap: 10px; font-size: 11px; color: var(--slate); flex-wrap: wrap; }
+  .doc-size { font-family: 'Roboto Mono', monospace; }
+  .dl-badge { background: var(--ice); color: var(--royal); font-size: 10px; font-weight: 700; letter-spacing: .5px; padding: 2px 7px; border-radius: 3px; text-transform: uppercase; }
+
+  /* ── NEWS ── */
+  .news-grid { display: grid; grid-template-columns: 2fr 1fr; gap: 28px; }
+  .news-main { display: flex; flex-direction: column; gap: 18px; }
+  .news-card { background: var(--white); border: 1px solid var(--border); border-left: 4px solid var(--blue); border-radius: 0 8px 8px 0; padding: 20px; transition: box-shadow .2s; }
+  .news-card:hover { box-shadow: 0 4px 16px rgba(0,0,0,.08); }
+  .news-date { font-size: 10px; color: var(--slate); letter-spacing: .5px; font-weight: 600; margin-bottom: 7px; text-transform: uppercase; }
+  .news-card h3 { font-size: 15px; font-weight: 600; color: var(--navy); margin-bottom: 7px; line-height: 1.4; }
+  .news-card p { font-size: 13px; color: var(--slate); line-height: 1.6; }
+  .news-card .read-more { font-size: 12px; color: var(--blue); font-weight: 600; text-decoration: none; margin-top: 9px; display: inline-block; }
+  .sidebar-box { background: var(--white); border: 1px solid var(--border); border-radius: 8px; padding: 22px; }
+  .sidebar-box h3 { font-size: 13px; font-weight: 700; color: var(--navy); margin-bottom: 14px; padding-bottom: 9px; border-bottom: 2px solid var(--border); }
+  .notice-item { padding: 11px 0; border-bottom: 1px solid var(--border); font-size: 12px; }
+  .notice-item:last-child { border-bottom: none; }
+  .notice-item .n-date { font-size: 10px; color: var(--mint); font-weight: 700; letter-spacing: .5px; text-transform: uppercase; }
+  .notice-item p { color: var(--charcoal); line-height: 1.5; margin-top: 3px; }
+  .alert-box { background: #FFF8E1; border: 1px solid var(--gold); border-left: 4px solid var(--gold); border-radius: 0 8px 8px 0; padding: 16px; margin-bottom: 18px; }
+  .alert-box .alert-title { font-weight: 700; color: #7B5E00; font-size: 13px; margin-bottom: 5px; }
+  .alert-box p { font-size: 12px; color: #6B5000; line-height: 1.5; }
+
+  /* ── CONTACT ── */
+  .contact-hero { background: linear-gradient(135deg, var(--navy), var(--royal)); color: #fff; padding: 64px 16px 48px; }
+  .contact-hero-inner { max-width: 1280px; margin: 0 auto; }
+  .contact-hero h1 { font-family: 'Source Serif 4', serif; font-size: clamp(26px, 3vw, 42px); font-weight: 700; margin-bottom: 12px; }
+  .contact-hero p { font-size: 15px; color: rgba(255,255,255,.8); max-width: 580px; line-height: 1.7; }
+  .contact-body { background: var(--offwhite); padding: 56px 16px; }
+  .contact-grid { max-width: 1280px; margin: 0 auto; display: grid; grid-template-columns: 1fr 360px; gap: 36px; align-items: start; }
+  .contact-form-card { background: var(--white); border: 1px solid var(--border); border-radius: 10px; padding: 32px; }
+  .contact-form-card h2 { font-family: 'Source Serif 4', serif; font-size: 21px; font-weight: 700; color: var(--navy); margin-bottom: 22px; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .form-group { margin-bottom: 18px; }
+  .form-group label { display: block; font-size: 12px; font-weight: 600; color: var(--charcoal); margin-bottom: 5px; }
+  .form-group input, .form-group select, .form-group textarea { width: 100%; padding: 10px 13px; border: 1px solid var(--border); border-radius: 6px; font-size: 14px; font-family: 'Inter', sans-serif; color: var(--charcoal); transition: border-color .2s, box-shadow .2s; outline: none; background: var(--white); }
+  .form-group input:focus, .form-group select:focus, .form-group textarea:focus { border-color: var(--blue); box-shadow: 0 0 0 3px rgba(36,113,181,.12); }
+  .form-group textarea { resize: vertical; min-height: 110px; }
+  .submit-btn { background: linear-gradient(135deg, var(--royal), var(--forest)); color: #fff; border: none; padding: 13px 28px; border-radius: 6px; font-size: 14px; font-weight: 700; cursor: pointer; letter-spacing: .3px; transition: transform .15s, box-shadow .15s; width: 100%; display: flex; align-items: center; justify-content: center; gap: 8px; }
+  .submit-btn:hover { transform: translateY(-1px); box-shadow: 0 6px 20px rgba(27,79,138,.35); }
+  .contact-sidebar-col { display: flex; flex-direction: column; gap: 18px; }
+  .info-card { background: var(--white); border: 1px solid var(--border); border-radius: 10px; padding: 22px; }
+  .info-card h3 { font-size: 13px; font-weight: 700; color: var(--navy); margin-bottom: 14px; }
+  .info-item { display: flex; gap: 11px; align-items: flex-start; margin-bottom: 13px; }
+  .info-item:last-child { margin-bottom: 0; }
+  .info-icon { width: 32px; height: 32px; background: var(--ice); border-radius: 6px; display: flex; align-items: center; justify-content: center; font-size: 14px; flex-shrink: 0; }
+  .info-text .label { font-weight: 600; color: var(--charcoal); font-size: 11px; }
+  .info-text .val { color: var(--slate); margin-top: 2px; font-size: 13px; line-height: 1.4; }
+  .hours-row { display: flex; justify-content: space-between; font-size: 12px; padding: 6px 0; border-bottom: 1px solid var(--border); }
+  .hours-row:last-child { border-bottom: none; }
+  .map-placeholder { height: 160px; background: linear-gradient(135deg, var(--ice), var(--pale)); border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 44px; border: 1px solid var(--border); }
+
+  /* ── CAREERS ── */
+  .careers-hero { background: linear-gradient(135deg, var(--forest), var(--royal)); color: #fff; padding: 64px 16px 48px; }
+  .careers-hero-inner { max-width: 1280px; margin: 0 auto; display: grid; grid-template-columns: 1fr 320px; gap: 44px; align-items: center; }
+  .careers-hero h1 { font-family: 'Source Serif 4', serif; font-size: clamp(26px, 3vw, 42px); font-weight: 700; margin-bottom: 12px; }
+  .careers-hero p { font-size: 15px; color: rgba(255,255,255,.8); line-height: 1.7; }
+  .benefits-pills { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 18px; }
+  .pill { background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.22); color: rgba(255,255,255,.9); padding: 5px 12px; border-radius: 20px; font-size: 11px; font-weight: 500; }
+  .career-stats-box { background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.18); border-radius: 10px; padding: 26px; }
+  .career-stats-box h3 { font-size: 11px; letter-spacing: 1px; text-transform: uppercase; color: var(--sage); margin-bottom: 16px; font-weight: 600; }
+  .c-stat { margin-bottom: 14px; }
+  .c-stat .c-num { font-family: 'Roboto Mono', monospace; font-size: 26px; font-weight: 700; color: var(--mint); }
+  .c-stat .c-lbl { font-size: 11px; color: rgba(255,255,255,.6); }
+  .careers-body { padding: 56px 16px; background: var(--offwhite); }
+  .careers-inner { max-width: 1280px; margin: 0 auto; }
+  .filter-bar { display: flex; gap: 10px; margin-bottom: 28px; flex-wrap: wrap; align-items: center; }
+  .filter-bar select { padding: 9px 12px; border: 1px solid var(--border); border-radius: 6px; font-size: 13px; font-family: 'Inter', sans-serif; color: var(--charcoal); outline: none; background: var(--white); }
+  .search-input { flex: 1; min-width: 180px; padding: 9px 13px; border: 1px solid var(--border); border-radius: 6px; font-size: 13px; font-family: 'Inter', sans-serif; outline: none; }
+  .search-input:focus { border-color: var(--blue); box-shadow: 0 0 0 3px rgba(36,113,181,.12); }
+  .jobs-list { display: flex; flex-direction: column; gap: 14px; }
+  .job-card { background: var(--white); border: 1px solid var(--border); border-radius: 10px; padding: 22px; transition: border-color .2s, box-shadow .2s; display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+  .job-card:hover { border-color: var(--blue); box-shadow: 0 4px 16px rgba(0,0,0,.08); }
+  .job-info { flex: 1; min-width: 0; }
+  .job-title { font-size: 16px; font-weight: 700; color: var(--navy); margin-bottom: 6px; }
+  .job-tags { display: flex; gap: 7px; flex-wrap: wrap; margin-bottom: 8px; }
+  .job-tag { font-size: 10px; font-weight: 600; padding: 3px 9px; border-radius: 3px; letter-spacing: .3px; }
+  .tag-full { background: var(--pale); color: var(--forest); }
+  .tag-contract { background: var(--ice); color: var(--royal); }
+  .tag-remote { background: #F3E5F5; color: #6A1B9A; }
+  .job-dept { font-size: 12px; color: var(--slate); }
+  .job-dept span { color: var(--blue); font-weight: 500; }
+  .job-location { font-size: 11px; color: var(--slate); margin-top: 3px; }
+  .apply-btn { background: var(--royal); color: #fff; border: none; padding: 10px 20px; border-radius: 6px; font-size: 13px; font-weight: 700; cursor: pointer; white-space: nowrap; transition: background .2s; flex-shrink: 0; }
+  .apply-btn:hover { background: var(--navy); }
+  .benefits-section { background: var(--white); padding: 56px 16px; }
+  .benefits-inner { max-width: 1280px; margin: 0 auto; }
+  .benefits-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; margin-top: 36px; }
+  .benefit-card { background: var(--offwhite); border: 1px solid var(--border); border-radius: 10px; padding: 26px; }
+  .benefit-icon { font-size: 30px; margin-bottom: 12px; }
+  .benefit-card h3 { font-size: 14px; font-weight: 700; color: var(--navy); margin-bottom: 7px; }
+  .benefit-card p { font-size: 13px; color: var(--slate); line-height: 1.6; }
+
+  /* ── PROJECT ORDER MODAL (2-step) ── */
+  .modal-overlay { position: fixed; inset: 0; background: rgba(0,0,0,.65); z-index: 999; display: none; align-items: center; justify-content: center; padding: 16px; }
+  .modal-overlay.open { display: flex; }
+  .modal { background: var(--white); border-radius: 14px; width: 100%; max-width: 580px; overflow: hidden; box-shadow: 0 24px 64px rgba(0,0,0,.45); animation: slideUp .22s ease; max-height: 92vh; display: flex; flex-direction: column; }
+  @keyframes slideUp { from { transform: translateY(24px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+  .modal-header { background: linear-gradient(135deg, var(--navy), var(--royal)); color: #fff; padding: 24px 26px; flex-shrink: 0; }
+  .modal-header .project-badge { display: inline-flex; align-items: center; gap: 8px; background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.2); border-radius: 6px; padding: 6px 12px; margin-bottom: 12px; font-size: 12px; color: rgba(255,255,255,.9); }
+  .modal-header h2 { font-family: 'Source Serif 4', serif; font-size: 20px; font-weight: 700; margin-bottom: 4px; }
+  .modal-header .modal-sub { font-size: 12px; color: rgba(255,255,255,.7); }
+
+  /* step indicator */
+  .step-indicator { display: flex; align-items: center; gap: 0; padding: 16px 26px; border-bottom: 1px solid var(--border); background: var(--offwhite); flex-shrink: 0; }
+  .step-dot { width: 28px; height: 28px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700; border: 2px solid var(--border); color: var(--slate); background: var(--white); transition: all .3s; flex-shrink: 0; }
+  .step-dot.active { background: var(--royal); border-color: var(--royal); color: #fff; }
+  .step-dot.done { background: var(--mint); border-color: var(--mint); color: #fff; }
+  .step-line { flex: 1; height: 2px; background: var(--border); transition: background .3s; }
+  .step-line.done { background: var(--mint); }
+  .step-label { font-size: 10px; color: var(--slate); font-weight: 600; letter-spacing: .5px; text-transform: uppercase; margin-left: 8px; }
+  .step-label.active { color: var(--royal); }
+
+  .modal-body { padding: 22px 26px; overflow-y: auto; flex: 1; }
+
+  /* project summary panel inside modal */
+  .project-summary-panel { background: var(--offwhite); border: 1px solid var(--border); border-radius: 10px; padding: 18px; margin-bottom: 20px; }
+  .psp-header { display: flex; align-items: center; gap: 14px; margin-bottom: 14px; }
+  .psp-icon { width: 52px; height: 52px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 26px; flex-shrink: 0; }
+  .psp-title { font-size: 15px; font-weight: 700; color: var(--navy); line-height: 1.3; }
+  .psp-category { font-size: 10px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: var(--slate); margin-top: 2px; }
+  .psp-stats { display: grid; grid-template-columns: repeat(3,1fr); gap: 10px; }
+  .psp-stat { text-align: center; background: var(--white); border: 1px solid var(--border); border-radius: 7px; padding: 10px 8px; }
+  .psp-stat .val { font-family: 'Roboto Mono', monospace; font-size: 15px; font-weight: 700; color: var(--royal); }
+  .psp-stat .key { font-size: 10px; color: var(--slate); margin-top: 2px; }
+  .psp-progress { margin-top: 12px; }
+  .psp-progress-bar { height: 6px; background: var(--border); border-radius: 3px; overflow: hidden; margin-top: 6px; }
+  .psp-progress-fill { height: 100%; border-radius: 3px; background: linear-gradient(90deg, var(--blue), var(--mint)); }
+  .psp-progress-label { display: flex; justify-content: space-between; font-size: 11px; color: var(--slate); }
+
+  .modal-footer { padding: 16px 26px 22px; display: flex; gap: 10px; justify-content: space-between; align-items: center; border-top: 1px solid var(--border); flex-shrink: 0; }
+  .modal-cancel { background: none; border: 1px solid var(--border); padding: 9px 18px; border-radius: 6px; cursor: pointer; font-size: 13px; color: var(--slate); font-family: 'Inter',sans-serif; }
+  .modal-cancel:hover { background: var(--offwhite); }
+  .modal-next { background: linear-gradient(135deg, var(--royal), var(--blue)); color: #fff; border: none; padding: 10px 22px; border-radius: 6px; cursor: pointer; font-size: 13px; font-weight: 700; font-family: 'Inter',sans-serif; transition: transform .15s; display: flex; align-items: center; gap: 6px; }
+  .modal-next:hover { transform: translateY(-1px); }
+  .modal-back { background: none; border: 1px solid var(--border); padding: 9px 18px; border-radius: 6px; cursor: pointer; font-size: 13px; color: var(--charcoal); font-family: 'Inter',sans-serif; display: flex; align-items: center; gap: 6px; }
+  .modal-back:hover { background: var(--offwhite); }
+  .modal-submit-final { background: linear-gradient(135deg, var(--gold), #E8B330); color: var(--navy); border: none; padding: 10px 22px; border-radius: 6px; cursor: pointer; font-size: 13px; font-weight: 700; font-family: 'Inter',sans-serif; transition: transform .15s; display: flex; align-items: center; gap: 6px; }
+  .modal-submit-final:hover { transform: translateY(-1px); box-shadow: 0 4px 14px rgba(201,162,39,.4); }
+
+  /* step panels */
+  .step-panel { display: none; }
+  .step-panel.active { display: block; }
+
+  /* success */
+  .success-modal { text-align: center; padding: 36px 26px; }
+  .success-icon { font-size: 52px; margin-bottom: 14px; }
+  .success-modal h2 { font-family: 'Source Serif 4', serif; font-size: 22px; color: var(--navy); margin-bottom: 9px; }
+  .success-modal p { font-size: 13px; color: var(--slate); line-height: 1.6; max-width: 360px; margin: 0 auto; }
+  .success-ref { font-family: 'Roboto Mono', monospace; font-size: 17px; color: var(--blue); font-weight: 700; margin-top: 14px; background: var(--ice); padding: 10px 18px; border-radius: 6px; display: inline-block; }
+  .success-project-name { font-size: 12px; color: var(--slate); margin-top: 6px; }
+
+  /* apply modal */
+  .apply-modal { background: var(--white); border-radius: 14px; width: 100%; max-width: 500px; overflow: hidden; box-shadow: 0 24px 64px rgba(0,0,0,.45); animation: slideUp .22s ease; max-height: 92vh; display: flex; flex-direction: column; }
+
+  /* ── FOOTER ── */
+  footer { background: var(--navy); color: rgba(255,255,255,.75); padding: 56px 16px 0; }
+  .footer-inner { max-width: 1280px; margin: 0 auto; }
+  .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 44px; padding-bottom: 44px; border-bottom: 1px solid rgba(255,255,255,.1); }
+  .footer-brand p { font-size: 13px; line-height: 1.7; color: rgba(255,255,255,.55); margin-top: 12px; max-width: 260px; }
+  .social-links { display: flex; gap: 9px; margin-top: 18px; }
+  .social-link { width: 34px; height: 34px; background: rgba(255,255,255,.1); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 14px; text-decoration: none; transition: background .2s; }
+  .social-link:hover { background: var(--blue); }
+  .footer-col h4 { color: #fff; font-size: 12px; font-weight: 700; letter-spacing: .5px; text-transform: uppercase; margin-bottom: 14px; }
+  .footer-col ul { list-style: none; }
+  .footer-col ul li { margin-bottom: 9px; }
+  .footer-col ul li a { color: rgba(255,255,255,.6); text-decoration: none; font-size: 13px; transition: color .2s; }
+  .footer-col ul li a:hover { color: var(--mint); }
+  .footer-bottom { padding: 18px 0; display: flex; justify-content: space-between; align-items: center; font-size: 11px; flex-wrap: wrap; gap: 10px; }
+  .footer-bottom a { color: rgba(255,255,255,.5); text-decoration: none; margin-left: 16px; }
+  .footer-bottom a:hover { color: var(--mint); }
+
+  /* ── TOAST ── */
+  .toast { position: fixed; bottom: 20px; right: 20px; z-index: 9999; background: var(--forest); color: #fff; padding: 13px 20px; border-radius: 8px; font-size: 13px; font-weight: 500; box-shadow: 0 8px 24px rgba(0,0,0,.3); transform: translateY(80px); opacity: 0; transition: transform .3s, opacity .3s; max-width: 320px; }
+  .toast.show { transform: translateY(0); opacity: 1; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 1024px) {
+    .hero-grid { grid-template-columns: 1fr; }
+    .hero-card { display: none; }
+    .projects-grid { grid-template-columns: repeat(2, 1fr); }
+    .stats-grid { grid-template-columns: repeat(2, 1fr); }
+    .news-grid { grid-template-columns: 1fr; }
+    .gallery-grid { grid-template-columns: repeat(2, 1fr); grid-auto-rows: 160px; }
+    .gallery-item:first-child { grid-column: span 2; }
+    .downloads-grid { grid-template-columns: repeat(2, 1fr); }
+    .contact-grid { grid-template-columns: 1fr; }
+    .careers-hero-inner { grid-template-columns: 1fr; }
+    .career-stats-box { display: none; }
+    .footer-grid { grid-template-columns: 1fr 1fr; gap: 28px; }
+    .benefits-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+
+  @media (max-width: 768px) {
+    nav { display: none; }
+    .burger { display: block; }
+    .logo-text .dept { font-size: 11px; max-width: 180px; }
+    .logo-seal { width: 38px; height: 38px; font-size: 17px; }
+    .header-inner { height: 60px; }
+
+    .hero { padding: 56px 16px 48px; }
+    section { padding: 52px 16px; }
+
+    .projects-grid { grid-template-columns: 1fr; }
+    .downloads-grid { grid-template-columns: 1fr; }
+    .benefits-grid { grid-template-columns: 1fr; }
+    .gallery-grid { grid-template-columns: 1fr 1fr; grid-auto-rows: 130px; }
+    .form-row { grid-template-columns: 1fr; }
+
+    .job-card { flex-direction: column; align-items: flex-start; gap: 12px; }
+    .apply-btn { width: 100%; justify-content: center; padding: 11px 14px; }
+
+    .footer-grid { grid-template-columns: 1fr; gap: 22px; }
+    .footer-brand p { max-width: 100%; }
+
+    .news-grid { grid-template-columns: 1fr; }
+
+    .psp-stats { grid-template-columns: repeat(3,1fr); }
+    .modal { max-width: 100%; margin: 0; border-radius: 14px 14px 0 0; position: fixed; bottom: 0; left: 0; right: 0; max-height: 90vh; }
+    .modal-overlay { align-items: flex-end; padding: 0; }
+    .apply-modal { max-width: 100%; margin: 0; border-radius: 14px 14px 0 0; position: fixed; bottom: 0; left: 0; right: 0; max-height: 90vh; }
+
+    .stats-grid { grid-template-columns: repeat(2,1fr); }
+  }
+
+  @media (max-width: 480px) {
+    .gallery-grid { grid-template-columns: 1fr; }
+    .gallery-item:first-child { grid-column: 1; }
+    .hero-actions { flex-direction: column; }
+    .btn-primary, .btn-outline { width: 100%; justify-content: center; }
+    .gov-banner .inner span:last-child { display: none; }
+    .psp-stats { grid-template-columns: repeat(3,1fr); gap: 6px; }
+    .psp-stat .val { font-size: 13px; }
+    .modal-footer { flex-wrap: wrap; }
+    .modal-footer button { flex: 1; justify-content: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- GOV BANNER -->
+<div class="gov-banner">
+  <div class="inner">
+    <span><span class="flag-icon"></span> Official website — Dept. of Public Infrastructure &amp; Development</span>
+    <span>🔒 Secure .gov &nbsp;·&nbsp; <a href="#">Accessibility</a> &nbsp;·&nbsp; <a href="#">Language</a></span>
+  </div>
+</div>
+
+<!-- HEADER -->
+<header>
+  <div class="header-inner">
+    <a class="logo-block" href="#" onclick="showPage('home'); return false;">
+      <div class="logo-seal">🏛️</div>
+      <div class="logo-text">
+        <span class="dept">Dept. of Public Infrastructure &amp; Development</span>
+        <span class="sub">Federal Agency · Est. 1952</span>
+      </div>
+    </a>
+    <nav id="mainNav">
+      <a href="#" onclick="showPage('home'); return false;" class="active" id="nav-home">Home</a>
+      <a href="#" onclick="showPage('projects'); return false;" id="nav-projects">Projects</a>
+      <a href="#" onclick="showPage('downloads'); return false;" id="nav-downloads">Downloads</a>
+      <a href="#" onclick="showPage('careers'); return false;" id="nav-careers">Careers</a>
+      <a href="#" onclick="showPage('contact'); return false;" id="nav-contact">Contact</a>
+      <button class="cta-btn" onclick="openOrderModal(null)">📋 Call to Order</button>
+    </nav>
+    <button class="burger" onclick="toggleNav()" aria-label="Toggle menu">☰</button>
+  </div>
+  <!-- Mobile nav -->
+  <div class="mobile-nav" id="mobileNav">
+    <a href="#" onclick="showPage('home'); closeMobileNav(); return false;">🏠 Home</a>
+    <a href="#" onclick="showPage('projects'); closeMobileNav(); return false;">🏗️ Projects</a>
+    <a href="#" onclick="showPage('downloads'); closeMobileNav(); return false;">📄 Downloads</a>
+    <a href="#" onclick="showPage('careers'); closeMobileNav(); return false;">💼 Careers</a>
+    <a href="#" onclick="showPage('contact'); closeMobileNav(); return false;">📞 Contact</a>
+    <button class="cta-btn" onclick="openOrderModal(null); closeMobileNav()">📋 Call to Order</button>
+  </div>
+</header>
+
+<!-- ══════════ HOME PAGE ══════════ -->
+<div id="page-home" class="page active">
+
+  <div class="hero">
+    <div class="hero-inner">
+      <div class="hero-grid">
+        <div>
+          <div class="hero-eyebrow">Federal Department · Public Service</div>
+          <h1>Building a <span>Stronger</span> Nation Through Public Infrastructure</h1>
+          <p>The Department of Public Infrastructure &amp; Development leads federal investment in roads, bridges, utilities, housing, and environmental programs that serve all Americans.</p>
+          <div class="hero-actions">
+            <a href="#" class="btn-primary" onclick="showPage('projects'); return false;">🏗️ View Projects</a>
+            <a href="#" class="btn-outline" onclick="showPage('downloads'); return false;">📄 Downloads</a>
+          </div>
+        </div>
+        <div class="hero-card">
+          <h3>Live Performance Metrics</h3>
+          <div class="stat-row">
+            <div class="stat-item"><div class="stat-icon">🏗️</div><div class="stat-info"><div class="num">1,248</div><div class="lbl">Active Construction Projects</div></div></div>
+            <div class="stat-item"><div class="stat-icon">💰</div><div class="stat-info"><div class="num">$48.3B</div><div class="lbl">FY2026 Allocated Budget</div></div></div>
+            <div class="stat-item"><div class="stat-icon">👷</div><div class="stat-info"><div class="num">94,200</div><div class="lbl">Jobs Created This Year</div></div></div>
+            <div class="stat-item"><div class="stat-icon">🌱</div><div class="stat-info"><div class="num">312</div><div class="lbl">Environmental Initiatives</div></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- STATS STRIP -->
+  <div class="stats-strip">
+    <div class="stats-grid">
+      <div class="stat-card"><div class="big-num"><span class="count-num" data-target="1248">0</span></div><div class="big-label">Active Projects Nationwide</div><div class="big-sub">↑ 14% from last year</div></div>
+      <div class="stat-card"><div class="big-num">$<span class="count-num" data-target="48" data-suffix="B">0</span></div><div class="big-label">Federal Investment Budget</div><div class="big-sub">FY 2026 Allocation</div></div>
+      <div class="stat-card"><div class="big-num"><span class="count-num" data-target="94200" data-comma="true">0</span></div><div class="big-label">Jobs Created or Supported</div><div class="big-sub">In the past 12 months</div></div>
+      <div class="stat-card"><div class="big-num"><span class="count-num" data-target="50">0</span></div><div class="big-label">States &amp; Territories Served</div><div class="big-sub">Universal Coverage</div></div>
+    </div>
+  </div>
+
+  <!-- FEATURED PROJECTS -->
+  <section style="background:var(--white)">
+    <div class="section-inner">
+      <div class="section-header">
+        <span class="eyebrow">Featured Initiatives</span>
+        <h2>Active Projects &amp; Programs</h2>
+        <p>Explore ongoing federally-funded infrastructure and development projects improving communities across the nation.</p>
+        <div class="divider"></div>
+      </div>
+      <div class="projects-grid">
+        <div class="project-card">
+          <div class="project-img" style="background:linear-gradient(135deg,#1a3a6b,#2471B5);">🌉</div>
+          <div class="project-body">
+            <span class="project-tag tag-infra">Infrastructure</span>
+            <h3>National Bridge Rehabilitation Program</h3>
+            <p>Structural assessment and repair of 4,200 bridges across 42 states, prioritizing structures rated below safety thresholds.</p>
+            <div class="project-meta"><span>📍 Nationwide</span><span>📅 2024–2028</span></div>
+            <div class="progress-bar"><div class="progress-fill" style="width:42%"></div></div>
+            <div class="progress-label">42% Complete · $12.4B Allocated</div>
+            <button class="project-order-btn" onclick="openOrderModal({id:'bridge',icon:'🌉',name:'National Bridge Rehabilitation Program',category:'Infrastructure',budget:'$12.4B',completion:'42%',location:'Nationwide',timeline:'2024–2028',description:'Structural repair of 4,200 bridges across 42 states.'})">📋 Call to Order — This Project</button>
+          </div>
+        </div>
+        <div class="project-card">
+          <div class="project-img" style="background:linear-gradient(135deg,#0D5C3A,#27AE60);">🌿</div>
+          <div class="project-body">
+            <span class="project-tag tag-env">Environmental</span>
+            <h3>Clean Water Infrastructure Initiative</h3>
+            <p>Upgrading aging water treatment plants and replacing lead service lines in 800 communities serving 15 million residents.</p>
+            <div class="project-meta"><span>📍 47 States</span><span>📅 2023–2027</span></div>
+            <div class="progress-bar"><div class="progress-fill" style="width:61%"></div></div>
+            <div class="progress-label">61% Complete · $8.7B Allocated</div>
+            <button class="project-order-btn" onclick="openOrderModal({id:'water',icon:'🌿',name:'Clean Water Infrastructure Initiative',category:'Environmental',budget:'$8.7B',completion:'61%',location:'47 States',timeline:'2023–2027',description:'Upgrading 800 water treatment plants and replacing lead service lines.'})">📋 Call to Order — This Project</button>
+          </div>
+        </div>
+        <div class="project-card">
+          <div class="project-img" style="background:linear-gradient(135deg,#7B3F00,#C8860A);">🏘️</div>
+          <div class="project-body">
+            <span class="project-tag tag-social">Housing</span>
+            <h3>Affordable Housing Development Fund</h3>
+            <p>Construction and rehabilitation of 250,000 affordable housing units for low- and middle-income families in underserved regions.</p>
+            <div class="project-meta"><span>📍 Urban &amp; Rural</span><span>📅 2025–2030</span></div>
+            <div class="progress-bar"><div class="progress-fill" style="width:18%"></div></div>
+            <div class="progress-label">18% Complete · $22.1B Allocated</div>
+            <button class="project-order-btn" onclick="openOrderModal({id:'housing',icon:'🏘️',name:'Affordable Housing Development Fund',category:'Housing',budget:'$22.1B',completion:'18%',location:'Urban &amp; Rural',timeline:'2025–2030',description:'250,000 affordable housing units in underserved communities.'})">📋 Call to Order — This Project</button>
+          </div>
+        </div>
+      </div>
+      <div style="text-align:center;margin-top:32px;">
+        <a href="#" class="btn-primary" onclick="showPage('projects'); return false;">View All Projects →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- GALLERY -->
+  <section class="gallery-section">
+    <div class="section-inner">
+      <div class="section-header"><span class="eyebrow">Photo Gallery</span><h2>Projects in Progress</h2><div class="divider"></div></div>
+      <div class="gallery-grid">
+        <div class="gallery-item"><div class="gallery-tile" style="background:linear-gradient(135deg,#0A2342,#2471B5);">🌉</div><div class="overlay">I-90 Bridge Expansion · Seattle, WA</div></div>
+        <div class="gallery-item"><div class="gallery-tile" style="background:linear-gradient(135deg,#0D5C3A,#27AE60);">🌿</div><div class="overlay">Wetlands Restoration · Louisiana</div></div>
+        <div class="gallery-item"><div class="gallery-tile" style="background:linear-gradient(135deg,#1a3a6b,#4A9FD4);">🚧</div><div class="overlay">Highway 101 Expansion · California</div></div>
+        <div class="gallery-item"><div class="gallery-tile" style="background:linear-gradient(135deg,#4A148C,#1B4F8A);">🏙️</div><div class="overlay">Urban Renewal · Chicago, IL</div></div>
+        <div class="gallery-item"><div class="gallery-tile" style="background:linear-gradient(135deg,#7B3F00,#C8860A);">🏘️</div><div class="overlay">Affordable Housing · Atlanta, GA</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- NEWS -->
+  <section style="background:var(--offwhite)">
+    <div class="section-inner">
+      <div class="section-header"><span class="eyebrow">News &amp; Announcements</span><h2>Latest Department Updates</h2><div class="divider"></div></div>
+      <div class="news-grid">
+        <div class="news-main">
+          <div class="alert-box"><div class="alert-title">⚠️ Important Notice</div><p>The annual public infrastructure report for FY2025 is now available for download. Stakeholders and citizens are encouraged to review the findings.</p></div>
+          <div class="news-card"><div class="news-date">June 15, 2026</div><h3>Department Awards $3.2 Billion for Rural Highway Improvements</h3><p>Funding will support 640 miles of rural highway reconstruction across 18 states, creating an estimated 28,000 construction jobs.</p><a href="#" class="read-more">Read full release →</a></div>
+          <div class="news-card" style="border-left-color:var(--green)"><div class="news-date">June 8, 2026</div><h3>Clean Energy Infrastructure Initiative Reaches Midpoint Milestone</h3><p>The nationwide renewable grid expansion program has successfully connected 2.4 million homes to clean energy sources ahead of schedule.</p><a href="#" class="read-more">Read full release →</a></div>
+          <div class="news-card"><div class="news-date">May 29, 2026</div><h3>New Public Comment Period Opens for Coastal Resilience Plan</h3><p>Citizens can submit comments through July 15, 2026 regarding the proposed $4.8 billion coastal infrastructure resiliency program.</p><a href="#" class="read-more">Read full release →</a></div>
+        </div>
+        <div>
+          <div class="sidebar-box" style="margin-bottom:18px">
+            <h3>📌 Public Notices</h3>
+            <div class="notice-item"><div class="n-date">June 20, 2026</div><p>EIS: Route 15 Corridor — Public Review Period Open</p></div>
+            <div class="notice-item"><div class="n-date">June 18, 2026</div><p>Contract Award: Central Water Treatment Upgrade</p></div>
+            <div class="notice-item"><div class="n-date">June 12, 2026</div><p>Open Meeting: Infrastructure Oversight Board — June 28</p></div>
+            <div class="notice-item"><div class="n-date">June 5, 2026</div><p>Grant Announcement: Community Resilience Program Open</p></div>
+          </div>
+          <div class="sidebar-box">
+            <h3>⚡ Quick Links</h3>
+            <ul style="list-style:none">
+              <li style="margin-bottom:9px"><a href="#" onclick="showPage('downloads'); return false;" style="color:var(--blue);text-decoration:none;font-size:13px;">📄 Download Forms &amp; Reports</a></li>
+              <li style="margin-bottom:9px"><a href="#" onclick="showPage('careers'); return false;" style="color:var(--blue);text-decoration:none;font-size:13px;">💼 Open Job Positions</a></li>
+              <li style="margin-bottom:9px"><a href="#" onclick="showPage('contact'); return false;" style="color:var(--blue);text-decoration:none;font-size:13px;">📧 Contact Our Offices</a></li>
+              <li style="margin-bottom:9px"><a href="#" style="color:var(--blue);text-decoration:none;font-size:13px;">🗺️ Project Map Viewer</a></li>
+              <li><a href="#" onclick="openOrderModal(null); return false;" style="color:var(--gold);text-decoration:none;font-size:13px;font-weight:700;">📋 Submit a Service Request</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ══════════ PROJECTS PAGE ══════════ -->
+<div id="page-projects" class="page">
+  <div class="careers-hero" style="background:linear-gradient(135deg,var(--navy),var(--royal))">
+    <div style="max-width:1280px;margin:0 auto">
+      <div class="hero-eyebrow">Federal Programs</div>
+      <h1 style="font-family:'Source Serif 4',serif;font-size:clamp(26px,3vw,42px);font-weight:700;margin-bottom:12px">Active Projects &amp; Initiatives</h1>
+      <p style="color:rgba(255,255,255,.8);font-size:15px;line-height:1.7;max-width:560px">All federally-funded infrastructure and development projects currently underway or in planning stages across the United States.</p>
+      <div class="benefits-pills" style="margin-top:16px">
+        <span class="pill">🏗️ 1,248 Active Projects</span>
+        <span class="pill">💰 $48.3B Invested</span>
+        <span class="pill">🌎 All 50 States</span>
+      </div>
+    </div>
+  </div>
+  <section style="background:var(--offwhite)">
+    <div class="section-inner">
+      <div class="projects-grid">
+        <div class="project-card"><div class="project-img" style="background:linear-gradient(135deg,#1a3a6b,#2471B5);">🌉</div><div class="project-body"><span class="project-tag tag-infra">Infrastructure</span><h3>National Bridge Rehabilitation Program</h3><p>Structural repair of 4,200 bridges rated below safety thresholds across 42 states, with priority on aging interstate crossings.</p><div class="project-meta"><span>📍 Nationwide</span><span>📅 2024–2028</span></div><div class="progress-bar"><div class="progress-fill" style="width:42%"></div></div><div class="progress-label">42% Complete · $12.4B Allocated</div><button class="project-order-btn" onclick="openOrderModal({id:'bridge',icon:'🌉',name:'National Bridge Rehabilitation Program',category:'Infrastructure',budget:'$12.4B',completion:'42%',location:'Nationwide',timeline:'2024–2028',description:'Structural repair of 4,200 bridges across 42 states.'})">📋 Call to Order — This Project</button></div></div>
+        <div class="project-card"><div class="project-img" style="background:linear-gradient(135deg,#0D5C3A,#27AE60);">🌿</div><div class="project-body"><span class="project-tag tag-env">Environmental</span><h3>Clean Water Infrastructure Initiative</h3><p>Upgrading 800 water treatment plants and replacing lead service lines in communities serving 15 million residents.</p><div class="project-meta"><span>📍 47 States</span><span>📅 2023–2027</span></div><div class="progress-bar"><div class="progress-fill" style="width:61%"></div></div><div class="progress-label">61% Complete · $8.7B Allocated</div><button class="project-order-btn" onclick="openOrderModal({id:'water',icon:'🌿',name:'Clean Water Infrastructure Initiative',category:'Environmental',budget:'$8.7B',completion:'61%',location:'47 States',timeline:'2023–2027',description:'Upgrading 800 water treatment plants and replacing lead lines.'})">📋 Call to Order — This Project</button></div></div>
+        <div class="project-card"><div class="project-img" style="background:linear-gradient(135deg,#7B3F00,#C8860A);">🏘️</div><div class="project-body"><span class="project-tag tag-social">Housing</span><h3>Affordable Housing Development Fund</h3><p>250,000 units for low- and middle-income families in underserved communities, rural and urban.</p><div class="project-meta"><span>📍 Urban &amp; Rural</span><span>📅 2025–2030</span></div><div class="progress-bar"><div class="progress-fill" style="width:18%"></div></div><div class="progress-label">18% Complete · $22.1B Allocated</div><button class="project-order-btn" onclick="openOrderModal({id:'housing',icon:'🏘️',name:'Affordable Housing Development Fund',category:'Housing',budget:'$22.1B',completion:'18%',location:'Urban &amp; Rural',timeline:'2025–2030',description:'250,000 affordable housing units for underserved communities.'})">📋 Call to Order — This Project</button></div></div>
+        <div class="project-card"><div class="project-img" style="background:linear-gradient(135deg,#1B4F8A,#4A9FD4);">⚡</div><div class="project-body"><span class="project-tag tag-infra">Energy</span><h3>National Grid Modernization</h3><p>Smart grid upgrades covering 18 major metropolitan areas and rural microgrid deployments for resilience.</p><div class="project-meta"><span>📍 18 Metro Areas</span><span>📅 2025–2029</span></div><div class="progress-bar"><div class="progress-fill" style="width:29%"></div></div><div class="progress-label">29% Complete · $9.8B Allocated</div><button class="project-order-btn" onclick="openOrderModal({id:'grid',icon:'⚡',name:'National Grid Modernization',category:'Energy',budget:'$9.8B',completion:'29%',location:'18 Metro Areas',timeline:'2025–2029',description:'Smart grid upgrades for 18 metro areas and rural microgrids.'})">📋 Call to Order — This Project</button></div></div>
+        <div class="project-card"><div class="project-img" style="background:linear-gradient(135deg,#0D5C3A,#1B4F8A);">🚌</div><div class="project-body"><span class="project-tag tag-env">Transit</span><h3>Public Transit Electrification</h3><p>Replacing 12,000 diesel buses with zero-emission electric vehicles in 230 transit agencies nationwide.</p><div class="project-meta"><span>📍 230 Agencies</span><span>📅 2024–2028</span></div><div class="progress-bar"><div class="progress-fill" style="width:55%"></div></div><div class="progress-label">55% Complete · $6.3B Allocated</div><button class="project-order-btn" onclick="openOrderModal({id:'transit',icon:'🚌',name:'Public Transit Electrification',category:'Transit',budget:'$6.3B',completion:'55%',location:'230 Transit Agencies',timeline:'2024–2028',description:'12,000 zero-emission electric buses across 230 transit agencies.'})">📋 Call to Order — This Project</button></div></div>
+        <div class="project-card"><div class="project-img" style="background:linear-gradient(135deg,#4A148C,#1B4F8A);">🌊</div><div class="project-body"><span class="project-tag tag-env">Resilience</span><h3>Coastal Protection &amp; Flood Mitigation</h3><p>Levees, seawalls, and flood barriers protecting 3.2 million coastal residents from storm surge and sea level rise.</p><div class="project-meta"><span>📍 Coastal States</span><span>📅 2025–2031</span></div><div class="progress-bar"><div class="progress-fill" style="width:11%"></div></div><div class="progress-label">11% Complete · $14.6B Allocated</div><button class="project-order-btn" onclick="openOrderModal({id:'coastal',icon:'🌊',name:'Coastal Protection &amp; Flood Mitigation',category:'Resilience',budget:'$14.6B',completion:'11%',location:'Coastal States',timeline:'2025–2031',description:'Levees, seawalls, and barriers protecting 3.2M coastal residents.'})">📋 Call to Order — This Project</button></div></div>
+      </div>
+    </div>
+  </section>
+  <section class="gallery-section">
+    <div class="section-inner">
+      <div class="section-header"><span class="eyebrow">Photo Gallery</span><h2>Projects in Action</h2><div class="divider"></div></div>
+      <div class="gallery-grid">
+        <div class="gallery-item"><div class="gallery-tile" style="background:linear-gradient(135deg,#0A2342,#2471B5);">🌉</div><div class="overlay">Bridge Rehab · Ohio River Crossing</div></div>
+        <div class="gallery-item"><div class="gallery-tile" style="background:linear-gradient(135deg,#0D5C3A,#27AE60);">💧</div><div class="overlay">Water Treatment Plant · Phoenix, AZ</div></div>
+        <div class="gallery-item"><div class="gallery-tile" style="background:linear-gradient(135deg,#1B4F8A,#4A9FD4);">⚡</div><div class="overlay">Smart Grid Installation · Texas</div></div>
+        <div class="gallery-item"><div class="gallery-tile" style="background:linear-gradient(135deg,#7B3F00,#C8860A);">🏘️</div><div class="overlay">Affordable Housing · Denver, CO</div></div>
+        <div class="gallery-item"><div class="gallery-tile" style="background:linear-gradient(135deg,#0D5C3A,#1B4F8A);">🚌</div><div class="overlay">Electric Bus Fleet · NYC</div></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ══════════ DOWNLOADS PAGE ══════════ -->
+<div id="page-downloads" class="page">
+  <div class="careers-hero" style="background:linear-gradient(135deg,var(--royal),var(--navy))">
+    <div style="max-width:1280px;margin:0 auto">
+      <div class="hero-eyebrow">Resources</div>
+      <h1 style="font-family:'Source Serif 4',serif;font-size:clamp(26px,3vw,42px);font-weight:700;margin-bottom:12px">Documents &amp; Downloads</h1>
+      <p style="color:rgba(255,255,255,.8);font-size:15px;line-height:1.7;max-width:560px">Access official department reports, forms, environmental impact statements, budget documents, and policy guidelines — all available for free download.</p>
+    </div>
+  </div>
+  <section style="background:var(--offwhite)">
+    <div class="section-inner">
+      <div class="section-header"><span class="eyebrow">Annual Reports</span><h2>Key Reports &amp; Publications</h2><div class="divider"></div></div>
+      <div class="downloads-grid">
+        <a href="#" class="doc-card" onclick="downloadFile('FY2025 Annual Report.pdf'); return false;"><div class="doc-icon doc-pdf">📄</div><div class="doc-info"><h4>FY2025 Annual Report</h4><p>Comprehensive review of all department programs, expenditures, and outcomes for Fiscal Year 2025.</p><div class="doc-meta"><span class="doc-size">4.8 MB</span><span class="dl-badge">PDF</span></div></div></a>
+        <a href="#" class="doc-card" onclick="downloadFile('Infrastructure Investment Plan 2026-2030.pdf'); return false;"><div class="doc-icon doc-pdf">📋</div><div class="doc-info"><h4>Infrastructure Investment Plan 2026–2030</h4><p>Five-year strategic plan outlining priority projects, funding sources, and projected outcomes.</p><div class="doc-meta"><span class="doc-size">12.1 MB</span><span class="dl-badge">PDF</span></div></div></a>
+        <a href="#" class="doc-card" onclick="downloadFile('Budget Summary FY2026.xlsx'); return false;"><div class="doc-icon doc-xls">📊</div><div class="doc-info"><h4>Budget Summary FY2026</h4><p>Detailed budget breakdowns by program area, region, and appropriations category.</p><div class="doc-meta"><span class="doc-size">2.3 MB</span><span class="dl-badge">XLS</span></div></div></a>
+        <a href="#" class="doc-card" onclick="downloadFile('Environmental Impact Statement - Route 15.pdf'); return false;"><div class="doc-icon doc-pdf">🌿</div><div class="doc-info"><h4>EIS: Route 15 Corridor Expansion</h4><p>Full Environmental Impact Statement for the proposed highway expansion through the Eastern Corridor.</p><div class="doc-meta"><span class="doc-size">18.4 MB</span><span class="dl-badge">PDF</span></div></div></a>
+        <a href="#" class="doc-card" onclick="downloadFile('Project Grant Application Form.docx'); return false;"><div class="doc-icon doc-doc">📝</div><div class="doc-info"><h4>Project Grant Application Form</h4><p>Official form for municipalities and contractors to apply for federal infrastructure grants.</p><div class="doc-meta"><span class="doc-size">340 KB</span><span class="dl-badge">DOC</span></div></div></a>
+        <a href="#" class="doc-card" onclick="downloadFile('Safety &amp; Compliance Standards 2026.pdf'); return false;"><div class="doc-icon doc-pdf">🛡️</div><div class="doc-info"><h4>Safety &amp; Compliance Standards 2026</h4><p>Updated construction safety requirements and contractor compliance guidelines for all federally-funded projects.</p><div class="doc-meta"><span class="doc-size">5.2 MB</span><span class="dl-badge">PDF</span></div></div></a>
+        <a href="#" class="doc-card" onclick="downloadFile('Public Comment Template.docx'); return false;"><div class="doc-icon doc-doc">💬</div><div class="doc-info"><h4>Public Comment Submission Template</h4><p>Structured template for citizens to submit formal comments on infrastructure proposals.</p><div class="doc-meta"><span class="doc-size">128 KB</span><span class="dl-badge">DOC</span></div></div></a>
+        <a href="#" class="doc-card" onclick="downloadFile('Contractor Prequalification Form.pdf'); return false;"><div class="doc-icon doc-pdf">🏗️</div><div class="doc-info"><h4>Contractor Prequalification Package</h4><p>Required documentation for construction companies seeking to bid on federal infrastructure contracts.</p><div class="doc-meta"><span class="doc-size">890 KB</span><span class="dl-badge">PDF</span></div></div></a>
+        <a href="#" class="doc-card" onclick="downloadFile('Performance Metrics Dashboard Q1-2026.xlsx'); return false;"><div class="doc-icon doc-xls">📈</div><div class="doc-info"><h4>Performance Metrics Dashboard Q1 2026</h4><p>Project progress, spending rates, and employment outcomes through March 2026.</p><div class="doc-meta"><span class="doc-size">1.7 MB</span><span class="dl-badge">XLS</span></div></div></a>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ══════════ CAREERS PAGE ══════════ -->
+<div id="page-careers" class="page">
+  <div class="careers-hero">
+    <div class="careers-hero-inner">
+      <div>
+        <div class="hero-eyebrow">Join Our Team</div>
+        <h1>Build Your Career in Public Service</h1>
+        <p>Help shape the future of America's infrastructure. We offer meaningful work, excellent benefits, and the stability of federal employment.</p>
+        <div class="benefits-pills">
+          <span class="pill">🏥 Full Health Coverage</span>
+          <span class="pill">🏖️ Generous PTO</span>
+          <span class="pill">📚 Tuition Assistance</span>
+          <span class="pill">🏛️ Federal Pension</span>
+          <span class="pill">🌍 Remote-Eligible</span>
+        </div>
+      </div>
+      <div class="career-stats-box">
+        <h3>Our Workforce</h3>
+        <div class="c-stat"><div class="c-num">12,400</div><div class="c-lbl">Total Employees</div></div>
+        <div class="c-stat"><div class="c-num">248</div><div class="c-lbl">Open Positions</div></div>
+        <div class="c-stat"><div class="c-num">94%</div><div class="c-lbl">Employee Satisfaction</div></div>
+      </div>
+    </div>
+  </div>
+  <div class="careers-body">
+    <div class="careers-inner">
+      <div class="section-header"><span class="eyebrow">Open Positions</span><h2>Current Job Listings</h2><div class="divider"></div></div>
+      <div class="filter-bar">
+        <input type="text" class="search-input" placeholder="🔍 Search jobs…" oninput="filterJobs(this.value)">
+        <select><option>All Departments</option><option>Engineering</option><option>Environmental</option><option>Administration</option><option>IT &amp; Digital</option></select>
+        <select><option>All Locations</option><option>Washington, D.C.</option><option>Remote</option><option>Regional Offices</option></select>
+      </div>
+      <div class="jobs-list" id="jobsList">
+        <div class="job-card"><div class="job-info"><div class="job-title">Senior Civil Engineer — Bridge Programs</div><div class="job-tags"><span class="job-tag tag-full">Full-Time</span><span class="job-tag" style="background:#E3F2FD;color:#1565C0">GS-13</span></div><div class="job-dept">Department: <span>Infrastructure Engineering</span></div><div class="job-location">📍 Washington, D.C. · Hybrid eligible</div></div><button class="apply-btn" onclick="openApplyModal('Senior Civil Engineer — Bridge Programs')">Apply Now</button></div>
+        <div class="job-card"><div class="job-info"><div class="job-title">Environmental Compliance Specialist</div><div class="job-tags"><span class="job-tag tag-full">Full-Time</span><span class="job-tag" style="background:#E8F5E9;color:#1B5E20">GS-11</span></div><div class="job-dept">Department: <span>Environmental Affairs</span></div><div class="job-location">📍 Denver, CO · On-site</div></div><button class="apply-btn" onclick="openApplyModal('Environmental Compliance Specialist')">Apply Now</button></div>
+        <div class="job-card"><div class="job-info"><div class="job-title">Program Manager — Housing Initiatives</div><div class="job-tags"><span class="job-tag tag-full">Full-Time</span><span class="job-tag" style="background:#E3F2FD;color:#1565C0">GS-14</span></div><div class="job-dept">Department: <span>Community Development</span></div><div class="job-location">📍 Washington, D.C. · Hybrid eligible</div></div><button class="apply-btn" onclick="openApplyModal('Program Manager — Housing Initiatives')">Apply Now</button></div>
+        <div class="job-card"><div class="job-info"><div class="job-title">Data Analyst — Infrastructure Metrics</div><div class="job-tags"><span class="job-tag tag-remote">Remote</span><span class="job-tag" style="background:#E3F2FD;color:#1565C0">GS-12</span></div><div class="job-dept">Department: <span>IT &amp; Digital Services</span></div><div class="job-location">📍 Remote (U.S. Only)</div></div><button class="apply-btn" onclick="openApplyModal('Data Analyst — Infrastructure Metrics')">Apply Now</button></div>
+        <div class="job-card"><div class="job-info"><div class="job-title">Contract Procurement Officer</div><div class="job-tags"><span class="job-tag tag-full">Full-Time</span><span class="job-tag" style="background:#E3F2FD;color:#1565C0">GS-12</span></div><div class="job-dept">Department: <span>Procurement &amp; Contracts</span></div><div class="job-location">📍 Chicago, IL · Hybrid eligible</div></div><button class="apply-btn" onclick="openApplyModal('Contract Procurement Officer')">Apply Now</button></div>
+        <div class="job-card"><div class="job-info"><div class="job-title">Public Affairs Specialist</div><div class="job-tags"><span class="job-tag tag-full">Full-Time</span><span class="job-tag" style="background:#E8F5E9;color:#1B5E20">GS-11</span></div><div class="job-dept">Department: <span>Communications</span></div><div class="job-location">📍 Washington, D.C. · On-site</div></div><button class="apply-btn" onclick="openApplyModal('Public Affairs Specialist')">Apply Now</button></div>
+        <div class="job-card"><div class="job-info"><div class="job-title">Cybersecurity Analyst — GovSec</div><div class="job-tags"><span class="job-tag tag-remote">Remote</span><span class="job-tag" style="background:#E3F2FD;color:#1565C0">GS-13</span></div><div class="job-dept">Department: <span>IT &amp; Digital Services</span></div><div class="job-location">📍 Remote (Security Clearance Required)</div></div><button class="apply-btn" onclick="openApplyModal('Cybersecurity Analyst — GovSec')">Apply Now</button></div>
+        <div class="job-card"><div class="job-info"><div class="job-title">Grants Management Coordinator</div><div class="job-tags"><span class="job-tag tag-contract">Contract</span><span class="job-tag" style="background:#E8F5E9;color:#1B5E20">GS-09</span></div><div class="job-dept">Department: <span>Finance &amp; Budget</span></div><div class="job-location">📍 Dallas, TX · On-site</div></div><button class="apply-btn" onclick="openApplyModal('Grants Management Coordinator')">Apply Now</button></div>
+      </div>
+    </div>
+  </div>
+  <section class="benefits-section">
+    <div class="benefits-inner">
+      <div class="section-header"><span class="eyebrow">Why Join Us</span><h2>Federal Benefits &amp; Perks</h2><div class="divider"></div></div>
+      <div class="benefits-grid">
+        <div class="benefit-card"><div class="benefit-icon">🏥</div><h3>Comprehensive Health Coverage</h3><p>Federal Employee Health Benefits (FEHB) with 200+ health plans. Vision and dental included for the whole family.</p></div>
+        <div class="benefit-card"><div class="benefit-icon">🏛️</div><h3>Federal Pension (FERS)</h3><p>Defined benefit pension plus automatic TSP contributions and Social Security for a secure retirement.</p></div>
+        <div class="benefit-card"><div class="benefit-icon">📚</div><h3>Tuition Assistance</h3><p>Up to $10,000 annually for approved degree programs. Eligible for Public Service Loan Forgiveness (PSLF).</p></div>
+        <div class="benefit-card"><div class="benefit-icon">🏖️</div><h3>Generous Leave Policy</h3><p>13–26 days annual leave based on tenure. 13 days sick leave per year plus 11 paid federal holidays.</p></div>
+        <div class="benefit-card"><div class="benefit-icon">🌍</div><h3>Flexible &amp; Remote Work</h3><p>Many positions eligible for telework. Alternative work schedules including compressed weeks and gliding hours.</p></div>
+        <div class="benefit-card"><div class="benefit-icon">📈</div><h3>Career Development</h3><p>Structured promotion paths, mentorship programs, leadership training, and inter-agency detail opportunities.</p></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ══════════ CONTACT PAGE ══════════ -->
+<div id="page-contact" class="page">
+  <div class="contact-hero">
+    <div class="contact-hero-inner">
+      <div class="hero-eyebrow">Get In Touch</div>
+      <h1>Contact the Department</h1>
+      <p>Our offices are open Monday through Friday. Submit inquiries online, call our hotline, or visit a regional office near you.</p>
+    </div>
+  </div>
+  <div class="contact-body">
+    <div class="contact-grid">
+      <div class="contact-form-card">
+        <h2>Send Us a Message</h2>
+        <div class="form-row">
+          <div class="form-group"><label>First Name *</label><input type="text" placeholder="Jane"></div>
+          <div class="form-group"><label>Last Name *</label><input type="text" placeholder="Smith"></div>
+        </div>
+        <div class="form-group"><label>Email Address *</label><input type="email" placeholder="jane.smith@email.com"></div>
+        <div class="form-group"><label>Phone Number</label><input type="tel" placeholder="(202) 555-0100"></div>
+        <div class="form-group"><label>Organization / Agency</label><input type="text" placeholder="City of Springfield, IL (optional)"></div>
+        <div class="form-group"><label>Subject / Inquiry Type *</label><select><option>-- Select a topic --</option><option>Project Status Inquiry</option><option>Grant Application</option><option>Contract &amp; Procurement</option><option>Media &amp; Press</option><option>Freedom of Information (FOIA)</option><option>General Inquiry</option><option>Other</option></select></div>
+        <div class="form-group"><label>Message *</label><textarea placeholder="Describe your inquiry or request in detail…"></textarea></div>
+        <button class="submit-btn" onclick="submitContactForm()">📨 Submit Message</button>
+      </div>
+      <div class="contact-sidebar-col">
+        <div class="info-card">
+          <h3>📞 Contact Information</h3>
+          <div class="info-item"><div class="info-icon">📞</div><div class="info-text"><div class="label">Main Switchboard</div><div class="val">(202) 555-0100</div></div></div>
+          <div class="info-item"><div class="info-icon">📞</div><div class="info-text"><div class="label">Public Hotline (Toll-Free)</div><div class="val">1-800-555-DPID</div></div></div>
+          <div class="info-item"><div class="info-icon">✉️</div><div class="info-text"><div class="label">General Inquiries</div><div class="val">info@dpid.gov</div></div></div>
+          <div class="info-item"><div class="info-icon">🏢</div><div class="info-text"><div class="label">Headquarters</div><div class="val">1200 Constitution Ave NW<br>Washington, D.C. 20230</div></div></div>
+        </div>
+        <div class="info-card">
+          <h3>🕐 Office Hours</h3>
+          <div class="hours-row"><span>Monday – Friday</span><span>8:00 AM – 5:30 PM EST</span></div>
+          <div class="hours-row"><span>Saturday</span><span>Closed</span></div>
+          <div class="hours-row"><span>Sunday</span><span>Closed</span></div>
+          <div class="hours-row"><span>Federal Holidays</span><span>Closed</span></div>
+          <p style="font-size:12px;color:var(--slate);margin-top:10px;">Emergency line 24/7: <strong>(202) 555-0911</strong></p>
+        </div>
+        <div class="info-card">
+          <h3>📍 Our Location</h3>
+          <div class="map-placeholder">🗺️</div>
+          <p style="font-size:12px;color:var(--slate);margin-top:10px;">Metro: Blue/Orange/Silver Line — Federal Triangle Station.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ FOOTER ══════════ -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:4px">
+          <div style="width:40px;height:40px;border:2px solid var(--gold);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0">🏛️</div>
+          <span style="font-family:'Source Serif 4',serif;font-size:13px;font-weight:700;color:#fff;line-height:1.3">Dept. of Public Infrastructure &amp; Development</span>
+        </div>
+        <p>Serving the American public through federal investment in infrastructure, housing, environment, and community development since 1952.</p>
+        <div class="social-links">
+          <a class="social-link" href="#" title="Twitter">🐦</a>
+          <a class="social-link" href="#" title="Facebook">📘</a>
+          <a class="social-link" href="#" title="YouTube">▶️</a>
+          <a class="social-link" href="#" title="LinkedIn">💼</a>
+        </div>
+      </div>
+      <div class="footer-col"><h4>Programs</h4><ul><li><a href="#" onclick="showPage('projects'); return false;">Infrastructure</a></li><li><a href="#">Environmental</a></li><li><a href="#">Housing</a></li><li><a href="#">Community Dev.</a></li><li><a href="#">Energy</a></li><li><a href="#">Transportation</a></li></ul></div>
+      <div class="footer-col"><h4>Resources</h4><ul><li><a href="#" onclick="showPage('downloads'); return false;">Downloads &amp; Forms</a></li><li><a href="#">FOIA Requests</a></li><li><a href="#">Public Notices</a></li><li><a href="#">Inspector General</a></li><li><a href="#">Data &amp; Statistics</a></li></ul></div>
+      <div class="footer-col"><h4>Agency</h4><ul><li><a href="#">About DPID</a></li><li><a href="#" onclick="showPage('careers'); return false;">Careers</a></li><li><a href="#" onclick="showPage('contact'); return false;">Contact Us</a></li><li><a href="#">News &amp; Media</a></li><li><a href="#">Leadership</a></li></ul></div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Dept. of Public Infrastructure &amp; Development</span>
+      <span><a href="#">Privacy</a><a href="#">Accessibility</a><a href="#">Disclaimer</a><a href="#">USA.gov</a></span>
+    </div>
+  </div>
+</footer>
+
+<!-- ══════════ PROJECT ORDER MODAL (2-step) ══════════ -->
+<div class="modal-overlay" id="orderModal">
+  <div class="modal">
+    <!-- Header (dynamic) -->
+    <div class="modal-header">
+      <div class="project-badge" id="orderBadge" style="display:none">
+        <span id="orderBadgeIcon"></span>
+        <span id="orderBadgeCategory"></span>
+      </div>
+      <h2 id="orderModalTitle">📋 Submit a Service Request</h2>
+      <div class="modal-sub" id="orderModalSub">Call to Order · Official Department Request Form</div>
+    </div>
+    <!-- Step indicator -->
+    <div class="step-indicator" id="orderStepIndicator">
+      <div class="step-dot active" id="sdot1">1</div>
+      <div class="step-line" id="sline1"></div>
+      <div class="step-dot" id="sdot2">2</div>
+      <span class="step-label active" id="slabel1">Project Details</span>
+      <span class="step-label" id="slabel2" style="margin-left:auto">Your Information</span>
+    </div>
+    <!-- Body -->
+    <div class="modal-body">
+      <!-- STEP 1: Project summary -->
+      <div class="step-panel active" id="step1">
+        <!-- Project summary injected here if project-specific -->
+        <div id="projectSummaryArea"></div>
+        <div class="form-group">
+          <label>Request Type *</label>
+          <select id="orderType">
+            <option value="">-- Select request type --</option>
+            <option>Infrastructure Assessment</option>
+            <option>Grant Application Review</option>
+            <option>Environmental Permit</option>
+            <option>Construction Approval</option>
+            <option>Contract Bid Inquiry</option>
+            <option>Public Safety Concern</option>
+            <option>Other Official Request</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Priority Level</label>
+          <select id="orderPriority">
+            <option>Standard (5–7 business days)</option>
+            <option>Urgent (2–3 business days)</option>
+            <option>Critical — Safety Issue (24–48 hrs)</option>
+          </select>
+        </div>
+      </div>
+      <!-- STEP 2: Contact form -->
+      <div class="step-panel" id="step2">
+        <div class="form-row">
+          <div class="form-group"><label>Full Name *</label><input type="text" id="orderName" placeholder="Your full legal name"></div>
+          <div class="form-group"><label>Organization *</label><input type="text" id="orderOrg" placeholder="Agency or company name"></div>
+        </div>
+        <div class="form-group"><label>Contact Email *</label><input type="email" id="orderEmail" placeholder="official@email.gov"></div>
+        <div class="form-group"><label>Phone Number</label><input type="tel" id="orderPhone" placeholder="(202) 555-0100"></div>
+        <div class="form-group"><label>Description of Request *</label><textarea id="orderDesc" placeholder="Provide full details about your request, including any relevant project IDs, locations, or deadlines…" style="min-height:100px"></textarea></div>
+      </div>
+    </div>
+    <!-- Footer (dynamic buttons) -->
+    <div class="modal-footer">
+      <div id="footerLeft">
+        <button class="modal-cancel" onclick="closeModal('orderModal')">Cancel</button>
+      </div>
+      <div id="footerRight" style="display:flex;gap:10px">
+        <button class="modal-back" id="backBtn" style="display:none" onclick="goOrderStep(1)">← Back</button>
+        <button class="modal-next" id="nextBtn" onclick="goOrderStep(2)">Next: Your Info →</button>
+        <button class="modal-submit-final" id="submitBtn" style="display:none" onclick="submitOrder()">✅ Submit Request</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ APPLY JOB MODAL ══════════ -->
+<div class="modal-overlay" id="applyModal">
+  <div class="apply-modal">
+    <div class="modal-header">
+      <h2>💼 Apply for Position</h2>
+      <div class="modal-sub" id="applyJobTitle"></div>
+    </div>
+    <div class="modal-body">
+      <div class="form-row">
+        <div class="form-group"><label>First Name *</label><input type="text" placeholder="Jane"></div>
+        <div class="form-group"><label>Last Name *</label><input type="text" placeholder="Smith"></div>
+      </div>
+      <div class="form-group"><label>Email Address *</label><input type="email" placeholder="jane.smith@email.com"></div>
+      <div class="form-group"><label>Phone Number *</label><input type="tel" placeholder="(202) 555-0100"></div>
+      <div class="form-group"><label>Highest Education Level</label><select><option>-- Select --</option><option>High School Diploma</option><option>Associate's Degree</option><option>Bachelor's Degree</option><option>Master's Degree</option><option>Doctoral Degree</option></select></div>
+      <div class="form-group"><label>Years of Relevant Experience</label><input type="number" placeholder="5" min="0"></div>
+    </div>
+    <div class="modal-footer">
+      <button class="modal-cancel" onclick="closeModal('applyModal')">Cancel</button>
+      <button class="modal-submit-final" onclick="submitApplication()">Submit Application →</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ SUCCESS MODAL ══════════ -->
+<div class="modal-overlay" id="successModal">
+  <div class="modal" style="max-width:440px">
+    <div class="success-modal">
+      <div class="success-icon" id="successIcon">✅</div>
+      <h2 id="successTitle">Request Submitted!</h2>
+      <p id="successMsg">Your request has been received and will be reviewed by our team.</p>
+      <div class="success-ref" id="successRef"></div>
+      <div class="success-project-name" id="successProjectName"></div>
+      <br>
+      <button class="modal-submit-final" onclick="closeModal('successModal')" style="margin:14px auto 0;display:flex;padding:11px 28px">Close</button>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script>
+  // ─── PROJECT DATA ───
+  let currentProject = null;
+  let orderStep = 1;
+
+  // ─── PAGE NAV ───
+  function showPage(id) {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.getElementById('page-' + id).classList.add('active');
+    document.querySelectorAll('#mainNav a[id^="nav-"]').forEach(a => a.classList.remove('active'));
+    const navEl = document.getElementById('nav-' + id);
+    if (navEl) navEl.classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    if (id === 'home') setTimeout(runCounters, 300);
+  }
+
+  // ─── BURGER ───
+  function toggleNav() {
+    document.getElementById('mobileNav').classList.toggle('open');
+  }
+  function closeMobileNav() {
+    document.getElementById('mobileNav').classList.remove('open');
+  }
+
+  // ─── COUNTERS ───
+  function runCounters() {
+    document.querySelectorAll('.count-num').forEach(el => {
+      const target = parseInt(el.dataset.target);
+      const suffix = el.dataset.suffix || '';
+      const comma = el.dataset.comma;
+      const duration = 1800;
+      const start = performance.now();
+      function step(now) {
+        const elapsed = now - start;
+        const progress = Math.min(elapsed / duration, 1);
+        const ease = 1 - Math.pow(1 - progress, 3);
+        const val = Math.round(target * ease);
+        el.textContent = (comma ? val.toLocaleString() : val) + suffix;
+        if (progress < 1) requestAnimationFrame(step);
+      }
+      requestAnimationFrame(step);
+    });
+  }
+
+  // ─── ORDER MODAL ───
+  function openOrderModal(project) {
+    currentProject = project;
+    orderStep = 1;
+
+    // Set header
+    if (project) {
+      document.getElementById('orderBadge').style.display = 'inline-flex';
+      document.getElementById('orderBadgeIcon').textContent = project.icon + ' ';
+      document.getElementById('orderBadgeCategory').textContent = project.category;
+      document.getElementById('orderModalTitle').textContent = '📋 Order Request — ' + project.name;
+      document.getElementById('orderModalSub').textContent = project.location + ' · ' + project.timeline;
+
+      // Inject project summary
+      document.getElementById('projectSummaryArea').innerHTML = `
+        <div class="project-summary-panel">
+          <div class="psp-header">
+            <div class="psp-icon" style="background:linear-gradient(135deg,var(--navy),var(--royal))">${project.icon}</div>
+            <div>
+              <div class="psp-title">${project.name}</div>
+              <div class="psp-category">${project.category}</div>
+            </div>
+          </div>
+          <div class="psp-stats">
+            <div class="psp-stat"><div class="val">${project.budget}</div><div class="key">Budget</div></div>
+            <div class="psp-stat"><div class="val">${project.completion}</div><div class="key">Complete</div></div>
+            <div class="psp-stat"><div class="val">${project.timeline.split('–')[1] || project.timeline}</div><div class="key">Est. End</div></div>
+          </div>
+          <div class="psp-progress">
+            <div class="psp-progress-label"><span>Project Progress</span><span>${project.completion}</span></div>
+            <div class="psp-progress-bar"><div class="psp-progress-fill" style="width:${project.completion}"></div></div>
+          </div>
+        </div>
+      `;
+      // Pre-select the order type
+      document.getElementById('orderType').value = '';
+    } else {
+      document.getElementById('orderBadge').style.display = 'none';
+      document.getElementById('orderModalTitle').textContent = '📋 Submit a Service Request';
+      document.getElementById('orderModalSub').textContent = 'Call to Order · Official Department Request Form';
+      document.getElementById('projectSummaryArea').innerHTML = '';
+    }
+
+    // Reset to step 1
+    setOrderStep(1);
+    document.getElementById('orderModal').classList.add('open');
+  }
+
+  function setOrderStep(n) {
+    orderStep = n;
+    document.getElementById('step1').classList.toggle('active', n === 1);
+    document.getElementById('step2').classList.toggle('active', n === 2);
+
+    // Step indicator
+    document.getElementById('sdot1').className = 'step-dot ' + (n === 1 ? 'active' : 'done');
+    document.getElementById('sdot1').textContent = n > 1 ? '✓' : '1';
+    document.getElementById('sdot2').className = 'step-dot ' + (n === 2 ? 'active' : '');
+    document.getElementById('sline1').className = 'step-line ' + (n > 1 ? 'done' : '');
+    document.getElementById('slabel1').className = 'step-label ' + (n === 1 ? 'active' : '');
+    document.getElementById('slabel2').className = 'step-label ' + (n === 2 ? 'active' : '');
+
+    // Buttons
+    document.getElementById('backBtn').style.display = n === 2 ? 'flex' : 'none';
+    document.getElementById('nextBtn').style.display = n === 1 ? 'flex' : 'none';
+    document.getElementById('submitBtn').style.display = n === 2 ? 'flex' : 'none';
+  }
+
+  function goOrderStep(n) {
+    if (n === 2) {
+      // Validate step 1
+      const type = document.getElementById('orderType').value;
+      if (!type) { showToast('⚠️ Please select a request type.', '#C0392B'); return; }
+    }
+    setOrderStep(n);
+  }
+
+  function submitOrder() {
+    const name = document.getElementById('orderName').value.trim();
+    const email = document.getElementById('orderEmail').value.trim();
+    const desc = document.getElementById('orderDesc').value.trim();
+    if (!name || !email || !desc) { showToast('⚠️ Please fill in all required fields.', '#C0392B'); return; }
+
+    closeModal('orderModal');
+
+    document.getElementById('successIcon').textContent = '✅';
+    document.getElementById('successTitle').textContent = 'Request Submitted!';
+    document.getElementById('successMsg').textContent = 'Your service request has been received and assigned a tracking number. A department representative will contact you within 3–5 business days.';
+    document.getElementById('successRef').textContent = genRef();
+    document.getElementById('successProjectName').textContent = currentProject ? 'Project: ' + currentProject.name : '';
+    document.getElementById('successModal').classList.add('open');
+  }
+
+  // ─── APPLY MODAL ───
+  function openApplyModal(title) {
+    document.getElementById('applyJobTitle').textContent = title;
+    document.getElementById('applyModal').classList.add('open');
+  }
+  function submitApplication() {
+    closeModal('applyModal');
+    document.getElementById('successIcon').textContent = '💼';
+    document.getElementById('successTitle').textContent = 'Application Received!';
+    document.getElementById('successMsg').textContent = 'Thank you for applying. Human Resources will review your application and contact qualified candidates within 2 weeks.';
+    document.getElementById('successRef').textContent = 'APP-' + Math.random().toString(36).substr(2,6).toUpperCase();
+    document.getElementById('successProjectName').textContent = '';
+    document.getElementById('successModal').classList.add('open');
+  }
+
+  // ─── CONTACT FORM ───
+  function submitContactForm() {
+    showToast('✅ Message sent! We\'ll respond within 2 business days.', 'var(--forest)');
+  }
+
+  // ─── MODALS ───
+  function closeModal(id) {
+    document.getElementById(id).classList.remove('open');
+  }
+  document.querySelectorAll('.modal-overlay').forEach(o => {
+    o.addEventListener('click', function(e) { if (e.target === this) this.classList.remove('open'); });
+  });
+
+  // ─── HELPERS ───
+  function genRef() {
+    return 'DPID-' + Math.random().toString(36).substr(2,5).toUpperCase() + '-' + new Date().getFullYear();
+  }
+  function downloadFile(filename) {
+    showToast('📥 Downloading: ' + filename);
+  }
+  function showToast(msg, bg) {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.style.background = bg || 'var(--forest)';
+    t.classList.add('show');
+    setTimeout(() => t.classList.remove('show'), 3500);
+  }
+  function filterJobs(val) {
+    const q = (val || '').toLowerCase();
+    document.querySelectorAll('.job-card').forEach(card => {
+      card.style.display = card.textContent.toLowerCase().includes(q) ? '' : 'none';
+    });
+  }
+
+  // ─── INIT ───
+  window.addEventListener('load', () => setTimeout(runCounters, 400));
+</script>
+</body>
+</html>
